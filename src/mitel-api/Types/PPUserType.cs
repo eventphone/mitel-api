@@ -20,6 +20,29 @@ namespace mitelapi.Types
         public int Uid { get; set; }
 
         /// <summary>
+        /// Secondary user ID only used by the MOM client.
+        /// </summary>
+        [XmlIgnore]
+        public int? UidSec
+        {
+            get { return XmlUidSecSpecified ? (int?)XmlUidSec : null; }
+            set
+            {
+                XmlUidSecSpecified = value.HasValue;
+                XmlUidSec = value.GetValueOrDefault();
+            }
+        }
+
+        [XmlAttribute("uidSec")]
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public int XmlUidSec { get; set; }
+
+        [XmlIgnore]
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public bool XmlUidSecSpecified { get; set; }
+
+
+        /// <summary>
         /// Last change time stamp of this element in seconds since 1970/1/1. 
         /// When this element is not used in a create or set request the element is only changed when the data record differs from the record already stored in the OMM database.
         /// </summary>
@@ -987,6 +1010,28 @@ namespace mitelapi.Types
         [XmlIgnore]
         [EditorBrowsable(EditorBrowsableState.Never)]
         public bool XmlPpnOldSpecified { get; set; }
+
+        /// <summary>
+        /// Set “1” or “true”, if the keylock management of the DECT phone user shall be enabled.
+        /// </summary>
+        [XmlIgnore]
+        public bool? KeyLockEnable
+        {
+            get { return XmlKeyLockEnableSpecified ? (bool?)XmlKeyLockEnable : null; }
+            set
+            {
+                XmlKeyLockEnableSpecified = value.HasValue;
+                XmlKeyLockEnable = value.GetValueOrDefault();
+            }
+        }
+
+        [XmlAttribute("keyLockEnable")]
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public bool XmlKeyLockEnable { get; set; }
+
+        [XmlIgnore]
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public bool XmlKeyLockEnableSpecified { get; set; }
 
         private static byte[] StringToByteArray(string hex)
         {
