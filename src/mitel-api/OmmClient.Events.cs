@@ -24,6 +24,7 @@ namespace mitelapi
         public event EventHandler<OmmEventArgs<EventRFPCnf>> RFPCnf;
         public event EventHandler<OmmEventArgs<EventRFPSummary>> RfpSummary;
         public event EventHandler<OmmEventArgs<EventRFPSyncQuality>> RFPSyncQuality;
+        public event EventHandler<OmmEventArgs<EventRFPIpQuality>> RFPIpQuality;
         public event EventHandler<OmmEventArgs<EventRFPSyncRel>> RFPSyncRel;
         public event EventHandler<OmmEventArgs<EventStbStateChange>> StbStateChange;
         public event EventHandler<OmmEventArgs<EventLicenseCnf>> LicenseCnf;
@@ -102,6 +103,10 @@ namespace mitelapi
             else if (ommEvent is EventRFPSyncQuality rfpSyncQuality)
             {
                 RFPSyncQuality?.Invoke(this, new OmmEventArgs<EventRFPSyncQuality>(rfpSyncQuality));
+            }
+            else if (ommEvent is EventRFPIpQuality rfpIpQuality)
+            {
+                RFPIpQuality?.Invoke(this, new OmmEventArgs<EventRFPIpQuality>(rfpIpQuality));
             }
             else if (ommEvent is EventStbStateChange stbStateChange)
             {

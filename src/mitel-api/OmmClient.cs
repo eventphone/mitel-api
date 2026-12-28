@@ -207,6 +207,29 @@ namespace mitelapi
             return result;
         }
 
+        public async Task<List<LastPPActionType>> GetActivePPAllDevAsync(CancellationToken cancellationToken)
+        {
+            var ppn = 1;
+            const int maxRecords = 20;
+            var result = new List<LastPPActionType>();
+            while (true)
+            {
+                try
+                {
+                    var response = await SendAsync<GetActivePPDev, GetActivePPDevResp>(new GetActivePPDev { Ppn = ppn, MaxRecords = maxRecords }, cancellationToken).ConfigureAwait(false);
+                    if (response.Devices == null) break;
+                    result.AddRange(response.Devices);
+                    if (response.Devices.Length < maxRecords) break;
+                    ppn = response.Devices.Max(x => x.Ppn) + 1;
+                }
+                catch (OmmNoEntryException)
+                {
+                    break;
+                }
+            }
+            return result;
+        }
+
         public async Task<bool> GetDevAutoCreateAsync(CancellationToken cancellationToken)
         {
             var resp = await SendAsync<GetDevAutoCreate, GetDevAutoCreateResp>(new GetDevAutoCreate(), cancellationToken).ConfigureAwait(false);
