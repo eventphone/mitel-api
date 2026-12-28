@@ -663,5 +663,62 @@ namespace mitel_api.test
             var eventPPState = _serializer.DeserializeEvent<EventPPState>(message);
             Assert.AreEqual("7.2", eventPPState.SwVersion);
         }
+
+        [TestMethod]
+        public void CanDeserializeEventPPTransaction()
+        {
+            var withRfp = _serializer.DeserializeEvent<EventPPTransaction>("<EventPPTransaction trType=\"ConnHandover\" ppn=\"12\" rfpId=\"0\"/>");
+            Assert.AreEqual(0, withRfp.RfpId);
+            var withoutRfp = _serializer.DeserializeEvent<EventPPTransaction>("<EventPPTransaction trType=\"PPNotFound\" ppn=\"12\"/>");
+            Assert.IsNull(withoutRfp.RfpId);
+        }
+
+        [TestMethod]
+        public void CanDeserializeEventRFPState()
+        {
+            var state = _serializer.DeserializeEvent<EventRFPState>("<EventRFPState><rfp id=\"4\" dectRunning=\"1\" versionMismatch=\"true\" stbMismatch=\"0\" /></EventRFPState>");
+            Assert.AreEqual(4, state.rfp.Id);
+            Assert.IsTrue(state.rfp.DectRunning.Value);
+            Assert.IsTrue(state.rfp.VersionMismatch.Value);
+            Assert.IsFalse(state.rfp.StbMismatch.Value);
+            Assert.IsNull(state.rfp.Connected);
+        }
+
+        [TestMethod]
+        public void CanDeserializeEventRFPIpQuality()
+        {
+            var ip = _serializer.DeserializeEvent<EventRFPIpQuality>("<EventRFPIpQuality><ipQuality id=\"1\" connectedTime=\"71520\" currentRTT=\"2300\"/></EventRFPIpQuality>");
+            Assert.AreEqual(2300, ip.IpQuality[0].CurrentRTT);
+        }
+
+        [TestMethod]
+        public void CanDeserializeGetHealthStateResp()
+        {
+            var health = _serializer.Deserialize<GetHealthStateResp>("<GetHealthStateResp seq=\"1\"><health component=\"sync\" severity=\"OK\" reason=\"\" reasonCode=\"0\"/>" +
+                "<health component=\"provisioningServer\" severity=\"Warning\" reason=\"Resource not available.\" reasonCode=\"79\"/></GetHealthStateResp>");
+            Assert.AreEqual(2, health.Health.Length);
+            Assert.AreEqual("Warning", health.Health[1].Severity);
+            Assert.AreEqual(79, health.Health[1].ReasonCode);
+        }
+
+        [TestMethod]
+        public void CanDeserializeSysStatistic()
+        {
+            var config = _serializer.Deserialize<GetSysStatisticConfigResp>("<GetSysStatisticConfigResp seq=\"1\"><sysStatName elemId=\"108\" type=\"occurrence\" name=\"CC :PP Not Found\" resolution=\"hour\" sum=\"8760\"/>" +
+                "<sysStatName elemId=\"118\" type=\"minmax\" name=\"DLC: Call duration\" unit=\"sec\"/></GetSysStatisticConfigResp>");
+            Assert.AreEqual(8760, config.Counters[0].Sum);
+            Assert.IsNull(config.Counters[1].Sum);
+            var summary = _serializer.Deserialize<GetSysStatisticMinMaxSummaryResp>("<GetSysStatisticMinMaxSummaryResp seq=\"2\" elemId=\"118\" age=\"106\" min=\"0\" max=\"99517\" sum=\"4302924\" occurrence=\"153788\" freqDistUnits=\"1,2\"/>");
+            Assert.AreEqual(4302924, summary.Sum);
+            Assert.AreEqual(153788, summary.Occurrence);
+        }
+
+        [TestMethod]
+        public void CanDeserializeGetActivePPDevResp()
+        {
+            var active = _serializer.Deserialize<GetActivePPDevResp>("<GetActivePPDevResp seq=\"1\"><pp trType=\"Cc\" ppn=\"7\" rfpId=\"162\"/></GetActivePPDevResp>");
+            Assert.AreEqual(TransactionTypeType.Cc, active.Devices[0].TransactionType);
+            Assert.AreEqual(162, active.Devices[0].RfpId);
+        }
     }
 }

@@ -1,4 +1,5 @@
 ﻿using mitelapi.Types;
+using System.ComponentModel;
 using System.Xml.Serialization;
 
 namespace mitelapi.Events
@@ -22,9 +23,26 @@ namespace mitelapi.Events
 
         /// <summary>
         /// Contains the ID of the RFP the event took place on.
+        /// Only sent when the transaction type provides it and the client has the permission Monitoring or Locating.
         /// The presence of this parameter indicates also an established link to the DECT phone.
         /// </summary>
+        [XmlIgnore]
+        public int? RfpId
+        {
+            get { return XmlRfpIdSpecified ? (int?)XmlRfpId : null; }
+            set
+            {
+                XmlRfpIdSpecified = value.HasValue;
+                XmlRfpId = value.GetValueOrDefault();
+            }
+        }
+
         [XmlAttribute("rfpId")]
-        public int RfpId { get; set; }
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public int XmlRfpId { get; set; }
+
+        [XmlIgnore]
+        [EditorBrowsable(EditorBrowsableState.Never)]
+        public bool XmlRfpIdSpecified { get; set; }
     }
 }

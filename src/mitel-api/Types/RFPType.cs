@@ -49,7 +49,7 @@ namespace mitelapi.Types
         [XmlIgnore]
         public bool? DectOn
         {
-            get { return XmlDectOnSpecified ? (bool?)(XmlDectOn == "true"): null; }
+            get { return XmlDectOnSpecified ? (bool?)(XmlDectOn == "true" || XmlDectOn == "1"): null; }
             set
             {
                 XmlDectOnSpecified = value.HasValue;
@@ -71,7 +71,7 @@ namespace mitelapi.Types
         [XmlIgnore]
         public bool? WlanOn
         {
-            get { return XmlWlanOnSpecified ? (bool?)(XmlWlanOn == "true") : null; }
+            get { return XmlWlanOnSpecified ? (bool?)(XmlWlanOn == "true" || XmlWlanOn == "1") : null; }
             set
             {
                 XmlWlanOnSpecified = value.HasValue;
@@ -93,7 +93,7 @@ namespace mitelapi.Types
         [XmlIgnore]
         public bool? LicenseRFP
         {
-            get { return XmlLicenseRFPSpecified ? (bool?)(XmlLicenseRFP == "true") : null; }
+            get { return XmlLicenseRFPSpecified ? (bool?)(XmlLicenseRFP == "true" || XmlLicenseRFP == "1") : null; }
             set
             {
                 XmlLicenseRFPSpecified = value.HasValue;
@@ -211,7 +211,7 @@ namespace mitelapi.Types
         [XmlIgnore]
         public bool? PreferredSync
         {
-            get { return XmlPreferredSyncSpecified ? (bool?)(XmlPreferredSync == "true") : null; }
+            get { return XmlPreferredSyncSpecified ? (bool?)(XmlPreferredSync == "true" || XmlPreferredSync == "1") : null; }
             set
             {
                 XmlPreferredSyncSpecified = value.HasValue;
@@ -233,7 +233,7 @@ namespace mitelapi.Types
         [XmlIgnore]
         public bool? ReflectiveEnv
         {
-            get { return XmlReflectiveEnvSpecified ? (bool?)(XmlReflectiveEnv == "true") : null; }
+            get { return XmlReflectiveEnvSpecified ? (bool?)(XmlReflectiveEnv == "true" || XmlReflectiveEnv == "1") : null; }
             set
             {
                 XmlReflectiveEnvSpecified = value.HasValue;
@@ -344,7 +344,7 @@ namespace mitelapi.Types
         [XmlIgnore]
         public bool? HwTypeLocked
         {
-            get { return XmlHwTypeLockedSpecified ? (bool?)(XmlHwTypeLocked == "true") : null; }
+            get { return XmlHwTypeLockedSpecified ? (bool?)(XmlHwTypeLocked == "true" || XmlHwTypeLocked == "1") : null; }
             set
             {
                 XmlHwTypeLockedSpecified = value.HasValue;
@@ -388,7 +388,7 @@ namespace mitelapi.Types
         [XmlIgnore]
         public bool? WlanAntennaDiv
         {
-            get { return XmlWlanAntennaDivSpecified ? (bool?)(XmlWlanAntennaDiv == "true") : null; }
+            get { return XmlWlanAntennaDivSpecified ? (bool?)(XmlWlanAntennaDiv == "true" || XmlWlanAntennaDiv == "1") : null; }
             set
             {
                 XmlWlanAntennaDivSpecified = value.HasValue;
@@ -456,7 +456,7 @@ namespace mitelapi.Types
         [XmlIgnore]
         public bool? WlanHighThroughput
         {
-            get { return XmlWlanHighThroughputSpecified ? (bool?)(XmlWlanHighThroughput == "true") : null; }
+            get { return XmlWlanHighThroughputSpecified ? (bool?)(XmlWlanHighThroughput == "true" || XmlWlanHighThroughput == "1") : null; }
             set
             {
                 XmlWlanHighThroughputSpecified = value.HasValue;
@@ -500,7 +500,7 @@ namespace mitelapi.Types
         [XmlIgnore]
         public bool? ConferenceChannels
         {
-            get { return XmlConferenceChannelsSpecified ? (bool?)(XmlConferenceChannels == "true") : null; }
+            get { return XmlConferenceChannelsSpecified ? (bool?)(XmlConferenceChannels == "true" || XmlConferenceChannels == "1") : null; }
             set
             {
                 XmlConferenceChannelsSpecified = value.HasValue;
@@ -524,7 +524,7 @@ namespace mitelapi.Types
         [XmlIgnore]
         public bool? Connected
         {
-            get { return XmlConnectedSpecified ? (bool?)(XmlConnected == "true") : null; }
+            get { return XmlConnectedSpecified ? (bool?)(XmlConnected == "true" || XmlConnected == "1") : null; }
             set
             {
                 XmlConnectedSpecified = value.HasValue;
@@ -553,7 +553,7 @@ namespace mitelapi.Types
         [XmlIgnore]
         public bool? NewSoftwareRequest
         {
-            get { return XmlNewSoftwareRequestSpecified ? (bool?)(XmlNewSoftwareRequest == "true") : null; }
+            get { return XmlNewSoftwareRequestSpecified ? (bool?)(XmlNewSoftwareRequest == "true" || XmlNewSoftwareRequest == "1") : null; }
             set
             {
                 XmlNewSoftwareRequestSpecified = value.HasValue;
@@ -575,7 +575,7 @@ namespace mitelapi.Types
         [XmlIgnore]
         public bool? DectRunning
         {
-            get { return XmlDectRunningSpecified ? (bool?)(XmlDectRunning == "true") : null; }
+            get { return XmlDectRunningSpecified ? (bool?)(XmlDectRunning == "true" || XmlDectRunning == "1") : null; }
             set
             {
                 XmlDectRunningSpecified = value.HasValue;
@@ -597,7 +597,7 @@ namespace mitelapi.Types
         [XmlIgnore]
         public bool? WlanRunning
         {
-            get { return XmlWlanRunningSpecified ? (bool?)(XmlWlanRunning == "true") : null; }
+            get { return XmlWlanRunningSpecified ? (bool?)(XmlWlanRunning == "true" || XmlWlanRunning == "1") : null; }
             set
             {
                 XmlWlanRunningSpecified = value.HasValue;
@@ -619,7 +619,7 @@ namespace mitelapi.Types
         [XmlIgnore]
         public bool? OmmRunning
         {
-            get { return XmlOmmRunningSpecified ? (bool?)(XmlOmmRunning == "true") : null; }
+            get { return XmlOmmRunningSpecified ? (bool?)(XmlOmmRunning == "true" || XmlOmmRunning == "1") : null; }
             set
             {
                 XmlOmmRunningSpecified = value.HasValue;
@@ -641,7 +641,7 @@ namespace mitelapi.Types
         [XmlIgnore]
         public bool? OmmStbRunning
         {
-            get { return XmlOmmStbRunningSpecified ? (bool?)(XmlOmmStbRunning == "true") : null; }
+            get { return XmlOmmStbRunningSpecified ? (bool?)(XmlOmmStbRunning == "true" || XmlOmmStbRunning == "1") : null; }
             set
             {
                 XmlOmmStbRunningSpecified = value.HasValue;
@@ -663,7 +663,7 @@ namespace mitelapi.Types
         [XmlIgnore]
         public bool? HasWlan
         {
-            get { return XmlHasWlanSpecified ? (bool?)(XmlHasWlan == "true") : null; }
+            get { return XmlHasWlanSpecified ? (bool?)(XmlHasWlan == "true" || XmlHasWlan == "1") : null; }
             set
             {
                 XmlHasWlanSpecified = value.HasValue;
@@ -686,7 +686,7 @@ namespace mitelapi.Types
         [XmlIgnore]
         public bool? HasEncryption
         {
-            get { return XmlHasEncryptionSpecified ? (bool?)(XmlHasEncryption == "true") : null; }
+            get { return XmlHasEncryptionSpecified ? (bool?)(XmlHasEncryption == "true" || XmlHasEncryption == "1") : null; }
             set
             {
                 XmlHasEncryptionSpecified = value.HasValue;
@@ -711,7 +711,7 @@ namespace mitelapi.Types
         [XmlIgnore]
         public bool? HasAdvancedFeatures
         {
-            get { return XmlHasAdvancedFeaturesSpecified ? (bool?)(XmlHasAdvancedFeatures == "true") : null; }
+            get { return XmlHasAdvancedFeaturesSpecified ? (bool?)(XmlHasAdvancedFeatures == "true" || XmlHasAdvancedFeatures == "1") : null; }
             set
             {
                 XmlHasAdvancedFeaturesSpecified = value.HasValue;
@@ -767,7 +767,7 @@ namespace mitelapi.Types
         [XmlIgnore]
         public bool? BrandingMismatch
         {
-            get { return XmlBrandingMismatchSpecified ? (bool?)(XmlBrandingMismatch == "true") : null; }
+            get { return XmlBrandingMismatchSpecified ? (bool?)(XmlBrandingMismatch == "true" || XmlBrandingMismatch == "1") : null; }
             set
             {
                 XmlBrandingMismatchSpecified = value.HasValue;
@@ -790,7 +790,7 @@ namespace mitelapi.Types
         [XmlIgnore]
         public bool? VersionMismatch
         {
-            get { return XmlVersionMismatchSpecified ? (bool?)(XmlVersionMismatch == "true") : null; }
+            get { return XmlVersionMismatchSpecified ? (bool?)(XmlVersionMismatch == "true" || XmlVersionMismatch == "1") : null; }
             set
             {
                 XmlVersionMismatchSpecified = value.HasValue;
@@ -813,7 +813,7 @@ namespace mitelapi.Types
         [XmlIgnore]
         public bool? StbMismatch
         {
-            get { return XmlStbMismatchSpecified ? (bool?)(XmlStbMismatch == "true") : null; }
+            get { return XmlStbMismatchSpecified ? (bool?)(XmlStbMismatch == "true" || XmlStbMismatch == "1") : null; }
             set
             {
                 XmlStbMismatchSpecified = value.HasValue;
@@ -836,7 +836,7 @@ namespace mitelapi.Types
         [XmlIgnore]
         public bool? WlanLinkNok
         {
-            get { return XmlWlanLinkNokSpecified ? (bool?)(XmlWlanLinkNok == "true") : null; }
+            get { return XmlWlanLinkNokSpecified ? (bool?)(XmlWlanLinkNok == "true" || XmlWlanLinkNok == "1") : null; }
             set
             {
                 XmlWlanLinkNokSpecified = value.HasValue;
@@ -954,7 +954,7 @@ namespace mitelapi.Types
         [XmlIgnore]
         public bool? OutdoorType
         {
-            get { return XmlOutdoorTypeSpecified ? (bool?)(XmlOutdoorType == "true") : null; }
+            get { return XmlOutdoorTypeSpecified ? (bool?)(XmlOutdoorType == "true" || XmlOutdoorType == "1") : null; }
             set
             {
                 XmlOutdoorTypeSpecified = value.HasValue;
@@ -986,7 +986,7 @@ namespace mitelapi.Types
         [XmlIgnore]
         public bool? HasFreqShift
         {
-            get { return XmlHasFreqShiftSpecified ? (bool?)(XmlHasFreqShift == "true") : null; }
+            get { return XmlHasFreqShiftSpecified ? (bool?)(XmlHasFreqShift == "true" || XmlHasFreqShift == "1") : null; }
             set
             {
                 XmlHasFreqShiftSpecified = value.HasValue;
